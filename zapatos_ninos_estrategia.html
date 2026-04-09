@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasito — Estrategia de Marketing · MAindset</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #5BA3D0;
+    --azul-dark: #2E75B5;
+    --negro: #111111;
+    --gris: #555555;
+    --gris-claro: #F4F5F7;
+    --borde: #E2E5EA;
+    --rojo: #E24B4A;
+    --amber: #E6900A;
+    --verde: #2A9D6F;
+    --purpura: #7B6FE8;
+    --font-head: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-head);
+    background: #ffffff;
+    color: var(--negro);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .wave-top {
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--azul) 0%, var(--purpura) 50%, var(--verde) 100%);
+  }
+
+  .shell {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── PASITO HERO ── */
+  .pasito-hero {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, #FFF8F0 0%, #FFF0F8 100%);
+    border: 1px solid #FFD9B0;
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .pasito-logo-wrap { flex-shrink: 0; line-height: 0; }
+  .pasito-text-wrap { flex: 1; }
+  .pasito-brand {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1;
+    color: #E8620A;
+    margin-bottom: .2rem;
+  }
+  .pasito-brand span { color: #F0A830; }
+  .pasito-sub {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #C97A3A;
+    opacity: .7;
+  }
+  .pasito-report-label {
+    margin-top: .6rem;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+  }
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--borde);
+  }
+  .logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; color: var(--negro); }
+  .logo span { color: var(--azul); }
+  .tagline { font-size: 10px; font-weight: 500; color: #aaa; letter-spacing: .07em; text-transform: uppercase; margin-top: 3px; }
+  .header-meta { text-align: right; font-size: 11px; color: #aaa; font-weight: 400; line-height: 1.6; }
+
+  .title-block { margin-bottom: 2rem; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--azul); margin-bottom: .5rem; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; color: var(--negro); margin-bottom: .6rem; }
+  .subtitle { font-size: 14px; color: var(--gris); font-weight: 400; max-width: 540px; line-height: 1.65; }
+
+  .alert {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: #FFF5F5; border: 1px solid #FCCACA; border-radius: 10px;
+    padding: 1rem 1.25rem; margin-bottom: 2rem;
+  }
+  .alert-icon {
+    font-size: 11px; font-weight: 800; color: #fff; background: var(--rojo);
+    border-radius: 50%; width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .alert p { font-size: 13px; color: #7a2020; line-height: 1.6; font-weight: 400; }
+  .alert strong { font-weight: 700; }
+
+  .tabs-bar { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .tab-btn {
+    padding: .55rem 1.1rem; border-radius: 100px;
+    border: 1.5px solid var(--borde); background: #fff;
+    color: var(--gris); font-family: var(--font-head);
+    font-size: 12px; font-weight: 700; letter-spacing: .02em;
+    cursor: pointer; transition: all .18s;
+  }
+  .tab-btn:hover { border-color: var(--azul); color: var(--azul); }
+  .tab-btn[data-tab="dx"].active       { background: var(--rojo);    border-color: var(--rojo);    color: #fff; }
+  .tab-btn[data-tab="plan"].active     { background: var(--azul);    border-color: var(--azul);    color: #fff; }
+  .tab-btn[data-tab="content"].active  { background: var(--purpura); border-color: var(--purpura); color: #fff; }
+  .tab-btn[data-tab="sim"].active      { background: var(--amber);   border-color: var(--amber);   color: #fff; }
+  .tab-btn[data-tab="metrics"].active  { background: var(--verde);   border-color: var(--verde);   color: #fff; }
+
+  .panel { display: none; animation: fadeIn .22s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(5px); } to { opacity:1; transform:none; } }
+
+  .sec-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #bbb; margin-bottom: 1.1rem; }
+
+  .card { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 1.25rem; margin-bottom: .75rem; transition: box-shadow .15s; }
+  .card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: .75rem; margin-bottom: .75rem; }
+  .card-red    { background: #FEF6F6; border-color: #F5C6C6; }
+  .card-blue   { background: #F3F9FD; border-color: #C5DEF0; }
+  .card-green  { background: #F2FAF6; border-color: #AEDAC8; }
+  .card-amber  { background: #FFFBF0; border-color: #F5D98A; }
+
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: .6rem; }
+  .b-red    { background: #FDECEA; color: #B93232; }
+  .b-amber  { background: #FEF3E2; color: #8A5200; }
+  .b-teal   { background: #E4F7EF; color: #1A6E4A; }
+  .b-blue   { background: #E8F3FB; color: #1E6490; }
+  .b-purple { background: #EFEDFD; color: #4A3FB0; }
+
+  .card h3 { font-size: 15px; font-weight: 700; color: var(--negro); margin-bottom: .4rem; letter-spacing: -.01em; }
+  .card p, .card li { font-size: 13px; color: var(--gris); line-height: 1.65; font-weight: 400; }
+  .card .tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #bbb; margin-bottom: .4rem; }
+
+  hr { border: none; border-top: 1px solid var(--borde); margin: .9rem 0; }
+
+  .copybox {
+    background: var(--gris-claro); border: 1px solid var(--borde); border-radius: 8px;
+    padding: .9rem 1rem 2.5rem; font-family: var(--font-mono); font-size: 12px;
+    color: #333; line-height: 1.85; white-space: pre-wrap; word-break: break-word;
+    margin-top: .6rem; position: relative;
+  }
+  .copy-btn {
+    position: absolute; bottom: .6rem; right: .6rem;
+    background: var(--azul); border: none; border-radius: 6px;
+    padding: 5px 14px; font-size: 10px; font-weight: 700; color: #fff;
+    cursor: pointer; font-family: var(--font-head); transition: all .15s; letter-spacing: .05em;
+  }
+  .copy-btn:hover { background: var(--azul-dark); }
+  .copy-btn.copied { background: var(--verde); }
+
+  .step { display: flex; gap: .75rem; margin-bottom: .6rem; align-items: flex-start; }
+  .step-num {
+    min-width: 24px; height: 24px; border-radius: 50%;
+    background: var(--azul); color: #fff; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .step p { font-size: 13px; color: var(--gris); line-height: 1.6; font-weight: 400; }
+  .step p strong { color: var(--negro); font-weight: 700; }
+
+  .metric-big { font-size: 2.4rem; font-weight: 800; color: var(--azul); letter-spacing: -.03em; margin: .35rem 0; }
+
+  .obj-item { background: #fff; border: 1px solid var(--borde); border-radius: 10px; margin-bottom: .5rem; overflow: hidden; }
+  .obj-header { display: flex; align-items: center; gap: .75rem; padding: .9rem 1.1rem; cursor: pointer; user-select: none; transition: background .15s; }
+  .obj-header:hover { background: #FAFAFA; }
+  .obj-q { flex: 1; font-size: 13px; font-weight: 600; color: var(--negro); }
+  .obj-arrow { font-size: 10px; color: #bbb; transition: transform .2s; }
+  .obj-item.open .obj-arrow { transform: rotate(180deg); }
+  .obj-body { display: none; padding: 0 1.1rem 1rem; border-top: 1px solid var(--borde); }
+  .obj-item.open .obj-body { display: block; }
+  .obj-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .35rem; margin-top: .75rem; }
+  .obj-label.cliente { color: var(--amber); }
+  .obj-label.vendedor { color: var(--azul-dark); }
+  .obj-body p { font-size: 13px; color: var(--gris); line-height: 1.65; font-weight: 400; }
+
+  .cierre-box { background: #EBF5FC; border: 1.5px solid #A8D4EE; border-radius: 12px; padding: 1.1rem 1.25rem; margin-top: 1rem; }
+  .cierre-box .cierre-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--azul-dark); margin-bottom: .5rem; }
+  .cierre-box h3 { font-size: 14px; font-weight: 700; color: var(--negro); margin-bottom: .6rem; }
+
+  .exp-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: .75rem; margin-bottom: .75rem; }
+
+  .critical-card { background: #FFF4E5; border: 1.5px solid #FBBF5A; border-radius: 12px; padding: 1.25rem; }
+  .critical-card h3 { color: #7A3E00; }
+  .critical-card p { color: #6B4400; }
+  .critical-card p strong { font-weight: 700; }
+
+  footer { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--borde); font-size: 11px; color: #bbb; letter-spacing: .04em; font-weight: 600; }
+  footer span { color: var(--azul); }
+
+  @media (max-width: 600px) {
+    .tab-btn { font-size: 11px; padding: .45rem .8rem; }
+    h1 { font-size: 1.6rem; }
+    .card-grid, .exp-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wave-top"></div>
+<div class="shell">
+
+  <!-- PASITO HERO -->
+  <div class="pasito-hero">
+    <div class="pasito-logo-wrap">
+      <svg width="110" height="80" viewBox="0 0 110 80" xmlns="http://www.w3.org/2000/svg">
+        <!-- sombra -->
+        <ellipse cx="58" cy="75" rx="38" ry="4" fill="#E8620A" opacity=".15"/>
+        <!-- suela inferior plana -->
+        <path d="M12 65 Q12 72 22 72 L92 72 Q102 72 102 65 L102 60 L12 60 Z" fill="#C95208"/>
+        <!-- suela blanca lateral -->
+        <path d="M12 60 L102 60 L102 57 Q100 54 92 54 L20 54 Q14 54 12 57 Z" fill="#fff" stroke="#E0D0C0" stroke-width=".5"/>
+        <!-- cuerpo principal zapato -->
+        <path d="M18 54 L18 32 Q19 24 28 20 L52 18 Q62 17 68 22 L90 38 Q98 44 100 54 Z" fill="#E8620A"/>
+        <!-- panel lateral claro -->
+        <path d="M18 54 L18 38 Q20 30 28 26 L48 22 Q56 21 60 25 L74 38 Q80 44 82 54 Z" fill="#F07838" opacity=".6"/>
+        <!-- puntera redondeada -->
+        <path d="M18 54 L18 44 Q18 36 24 30 Q28 26 34 24 L30 24 Q20 26 18 36 Z" fill="#D05510"/>
+        <!-- lengüeta -->
+        <path d="M44 18 L44 38 Q50 43 56 38 L56 18 Z" fill="#F7C060"/>
+        <!-- cordón cruzado 1 -->
+        <path d="M45 24 L55 27" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <!-- cordón cruzado 2 -->
+        <path d="M45 30 L55 33" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <!-- cordón cruzado 3 -->
+        <path d="M45 36 L55 33" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <!-- lazo izquierdo -->
+        <path d="M38 50 C30 43 24 46 25 52 C26 57 34 55 38 50Z" fill="#fff" stroke="#eee" stroke-width=".5"/>
+        <!-- lazo derecho -->
+        <path d="M60 50 C68 43 74 46 73 52 C72 57 64 55 60 50Z" fill="#fff" stroke="#eee" stroke-width=".5"/>
+        <!-- nudo lazo -->
+        <ellipse cx="49" cy="50" rx="5" ry="3.5" fill="#fff" stroke="#eee" stroke-width=".5"/>
+        <!-- brillo cuero -->
+        <path d="M26 30 Q32 25 40 23" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".45"/>
+        <!-- stripe decorativa -->
+        <path d="M72 42 Q80 46 84 52" stroke="#D05510" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
+        <path d="M76 40 Q84 44 88 50" stroke="#D05510" stroke-width="2" fill="none" stroke-linecap="round" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="pasito-text-wrap">
+      <div class="pasito-brand">pasito<span>.</span></div>
+      <div class="pasito-sub">Zapatos para niños · 0 a 10 años</div>
+      <div class="pasito-report-label">Estrategia de Marketing — Plan 7 días</div>
+    </div>
+  </div>
+
+
+  <div class="title-block">
+    <div class="eyebrow">Estrategia de ventas</div>
+    <h1>Plan de ataque<br>7 días</h1>
+    <p class="subtitle">Diagnóstico brutal, contenido listo para usar y simulación de venta para Pasito — alto tráfico y baja conversión.</p>
+  </div>
+
+  <div class="alert">
+    <div class="alert-icon">!</div>
+    <p><strong>Problema más profundo detectado:</strong> No hay datos de qué canal convierte. Antes de gastar en ads, pon UTMs en todos tus links esta semana. Sin eso, cualquier pauta es un disparo a ciegas.</p>
+  </div>
+
+  <div class="tabs-bar">
+    <button class="tab-btn active" data-tab="dx"      onclick="show('dx',this)">1 · Diagnóstico</button>
+    <button class="tab-btn"        data-tab="plan"    onclick="show('plan',this)">2 · Plan 7 días</button>
+    <button class="tab-btn"        data-tab="content" onclick="show('content',this)">3 · Contenido</button>
+    <button class="tab-btn"        data-tab="sim"     onclick="show('sim',this)">4 · Simulación</button>
+    <button class="tab-btn"        data-tab="metrics" onclick="show('metrics',this)">5 · Métricas</button>
+  </div>
+
+  <!-- DIAGNÓSTICO -->
+  <div id="dx" class="panel active">
+    <div class="sec-label">5 causas reales — ordenadas por impacto</div>
+
+    <div class="card card-red">
+      <span class="badge b-red">Impacto #1 — crítico</span>
+      <h3>No tienes propuesta de valor diferenciada</h3>
+      <p>Vendes zapatos de niños como todos los demás. El cliente no sabe por qué comprarte a ti vs. Falabella o el marketplace de al lado. Sin ese "por qué yo", comparan solo por precio — y tú pierdes.</p>
+    </div>
+
+    <div class="card card-red">
+      <span class="badge b-red">Impacto #2 — crítico</span>
+      <h3>El flujo de WhatsApp no está diseñado para cerrar</h3>
+      <p>Las consultas entran y mueren. No hay protocolo. La persona pregunta el precio, tú respondes, silencio. Sin un guion de cierre activo, el 80% de las consultas son solo conversaciones.</p>
+    </div>
+
+    <div class="card card-amber">
+      <span class="badge b-amber">Impacto #3 — alto</span>
+      <h3>El riesgo de talla espanta la compra online</h3>
+      <p>Un papá o mamá que ya se equivocó de talla una vez, no vuelve a comprar online sin garantía explícita. Si no eliminas ese riesgo con palabras y política visible, nunca vas a convertir en ecommerce.</p>
+    </div>
+
+    <div class="card card-amber">
+      <span class="badge b-amber">Impacto #4 — alto</span>
+      <h3>Instagram atrae curiosos, no compradores</h3>
+      <p>Tráfico alto + conversión baja = estás apuntando al público equivocado o con el mensaje equivocado. Contenido solo estético atrae likes, no compras.</p>
+    </div>
+
+    <div class="card card-green">
+      <span class="badge b-teal">Impacto #5 — medio</span>
+      <h3>El ecommerce tiene fricción invisible</h3>
+      <p>Botón de compra poco claro, falta de guía de tallas, medios de pago limitados, o falta de reseñas. Cada uno de estos vale clics perdidos.</p>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--rojo)">
+      <span class="badge b-red">Problema más profundo</span>
+      <p>Probablemente no sabes cuál de los canales convierte mejor. Sin eso, estás optimizando a ciegas. Lo primero es medir, después acelerar.</p>
+    </div>
+  </div>
+
+  <!-- PLAN -->
+  <div id="plan" class="panel">
+    <div class="sec-label">Semana 1 — qué hacer exactamente</div>
+
+    <div class="card-grid">
+      <div class="card card-blue">
+        <div class="tag">Cliente objetivo</div>
+        <h3>Mamá urbana, 28–40 años</h3>
+        <p>Hijo 2–7 años. Compra al menos 3 pares al año. Le importa la calidad, odia la incertidumbre de tallas. Usa Instagram de noche y WhatsApp durante el día.</p>
+      </div>
+      <div class="card card-blue">
+        <div class="tag">Propuesta de valor</div>
+        <h3>"El zapato que le queda bien, o te devolvemos la plata"</h3>
+        <p>El diferenciador es la eliminación de riesgo: guía de tallas + cambio gratis en 7 días + asesoría por WhatsApp antes de comprar.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Oferta irresistible — 3 garantías que publicas esta semana</div>
+      <div style="margin-top:.75rem">
+        <div class="step"><div class="step-num">1</div><div><p><strong>Cambio de talla gratis (7 días).</strong> No preguntas, no drama.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><p><strong>Guía de tallas interactiva</strong> en Stories + en el sitio: "Mide el pie con una hoja de papel, te digo el número exacto."</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><p><strong>Consulta por WhatsApp antes de comprar:</strong> "¿No estás segura? Escríbeme y te ayudo a elegir." — con foto del pie del niño.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Canales — por qué estos</div>
+      <div style="margin-top:.75rem">
+        <div class="step"><div class="step-num">1</div><div><p><strong>Instagram Ads</strong> — para generar tráfico calificado con la oferta irresistible (no para likes).</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><p><strong>WhatsApp</strong> — para cerrar. Todo el que entra por Instagram debe terminar en WhatsApp con protocolo activo.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><p><strong>Ecommerce</strong> — solo para quien ya decidió. No es canal de convencimiento.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tag">Flujo completo — anuncio hasta cierre</div>
+      <div style="margin-top:.75rem">
+        <div class="step"><div class="step-num">1</div><div><p>Ad en Instagram → hook de riesgo + oferta</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><p>CTA: "Escríbenos y te ayudamos a elegir la talla" → abre WhatsApp</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><p>Mensaje de bienvenida: "Hola, ¿para cuántos años es el zapato y cuánto mide el pie?"</p></div></div>
+        <div class="step"><div class="step-num">4</div><div><p>Asesoría express (2–3 mensajes) → recomendación → link de pago directo</p></div></div>
+        <div class="step"><div class="step-num">5</div><div><p>Sin respuesta en 24h → seguimiento: "¿Pudiste ver el par? Tenemos 3 en stock."</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div id="content" class="panel">
+    <div class="sec-label">Contenido listo para copiar y usar</div>
+
+    <div class="card">
+      <span class="badge b-blue">Instagram Ad #1 — problema → solución</span>
+      <div class="copybox" id="ad1">🧦 ¿Cuántas veces te equivocaste de talla comprando zapatos online?
+
+Una vez más y prometiste no volver a comprar por internet.
+
+Lo entendemos.
+
+Por eso en [nombre marca] hacemos esto diferente:
+→ Te ayudamos a elegir la talla exacta por WhatsApp (con foto del pie)
+→ Si igual no queda bien, cambio gratis en 7 días
+
+Sin vuelta larga. Sin explicaciones.
+
+Zapatos para niños de 0 a 10 años desde $35.000
+
+📩 Escríbenos y elige sin riesgo →<button class="copy-btn" onclick="copyText('ad1',this)">Copiar</button></div>
+    </div>
+
+    <div class="card">
+      <span class="badge b-blue">Instagram Ad #2 — prueba social + urgencia</span>
+      <div class="copybox" id="ad2">Estas mamás compraron la semana pasada y sus hijos ya andan felices 🥿
+
+[foto de reseña o testimonio real]
+
+"Nunca pensé que comprar zapatos online fuera tan fácil. Me ayudaron con la talla y llegaron en 2 días." — Valentina, mamá de Tomás (4 años)
+
+Si tu hijo necesita zapatos nuevos este mes, este es el momento.
+
+Cambio de talla gratis · Envío a todo Chile · Pago seguro
+
+📩 Escríbenos por WhatsApp →<button class="copy-btn" onclick="copyText('ad2',this)">Copiar</button></div>
+    </div>
+
+    <div class="card">
+      <span class="badge b-purple">Reel / TikTok — guion 30 segundos</span>
+      <div class="copybox" id="reel">ESCENA 1 (0–3s) — Hook visual
+[Mamá frustrada mirando un zapato que no le quedó al niño]
+Texto en pantalla: "¿Otro zapato que no quedó?"
+
+ESCENA 2 (4–10s) — El problema
+Voz en off: "Comprar zapatos online para niños es una ruleta. A veces queda, a veces no."
+[Cut a zapato demasiado grande en pie de niño]
+
+ESCENA 3 (11–20s) — La solución
+Voz en off: "Nosotros hacemos algo diferente. Antes de que pagues, te ayudamos a elegir la talla exacta. Solo manda una foto del pie de tu hijo."
+[Demo rápida: foto → mensaje → recomendación]
+
+ESCENA 4 (21–27s) — Garantía
+Texto animado: "Y si igual no queda → cambio gratis en 7 días"
+
+ESCENA 5 (28–30s) — CTA
+"Escríbenos antes de comprar. Link en bio."
+[Logo + @cuenta]<button class="copy-btn" onclick="copyText('reel',this)">Copiar</button></div>
+    </div>
+
+    <div class="card">
+      <span class="badge b-teal">WhatsApp — mensaje para cerrar</span>
+      <div class="copybox" id="wsp">Hola [nombre] 👋 Vi que preguntaste por los zapatos.
+
+Para ayudarte a elegir la talla exacta necesito saber:
+1. ¿Cuántos años tiene tu hijo/a?
+2. ¿Cuánto mide el pie? (si no sabes, mídelo con una hoja de papel, te explico cómo)
+
+Con eso te recomiendo el par ideal y no hay riesgo de equivocarse 🙌
+
+Recuerda: si igual no queda bien, tienes 7 días para cambiar, sin preguntas.<button class="copy-btn" onclick="copyText('wsp',this)">Copiar</button></div>
+    </div>
+  </div>
+
+  <!-- SIMULACIÓN -->
+  <div id="sim" class="panel">
+    <div class="sec-label">Mamá desconfiada vs. vendedor experto — haz clic para abrir cada objeción</div>
+
+    <div class="obj-item" onclick="toggleObj(this)">
+      <div class="obj-header">
+        <span class="badge b-amber" style="margin:0;flex-shrink:0">Objeción 1</span>
+        <span class="obj-q">¿Cómo sé que me va a quedar bien? Siempre me equivoco de talla.</span>
+        <span class="obj-arrow">▼</span>
+      </div>
+      <div class="obj-body">
+        <div class="obj-label cliente">Cliente dice:</div>
+        <p>"¿Pero cómo sé que me va a quedar bien? Siempre me pasa que pido una talla y me llega otra."</p>
+        <div class="obj-label vendedor">Cómo responder:</div>
+        <p>"Totalmente válido, eso nos pasa a todos comprando online. Por eso hacemos esto diferente: antes de que pagues, me mandas una foto del pie de tu hijo y yo te digo exactamente qué talla pedir. No es un estimado, es la talla que va a quedar. Y si aun así falla, cambio gratis en 7 días — sin formularios ni explicaciones."</p>
+      </div>
+    </div>
+
+    <div class="obj-item" onclick="toggleObj(this)">
+      <div class="obj-header">
+        <span class="badge b-amber" style="margin:0;flex-shrink:0">Objeción 2</span>
+        <span class="obj-q">¿Y la calidad? Los zapatos baratos le duran dos meses.</span>
+        <span class="obj-arrow">▼</span>
+      </div>
+      <div class="obj-body">
+        <div class="obj-label cliente">Cliente dice:</div>
+        <p>"¿Y la calidad? Porque los zapatos baratos le duran dos meses a mi hijo."</p>
+        <div class="obj-label vendedor">Cómo responder:</div>
+        <p>"Entiendo perfectamente — los niños destruyen todo en semanas. Estos están hechos con suela reforzada y material que aguanta lo que viene. ¿Quieres que te mande un video del material por dentro? Así ves exactamente con qué está hecho antes de decidir."</p>
+      </div>
+    </div>
+
+    <div class="obj-item" onclick="toggleObj(this)">
+      <div class="obj-header">
+        <span class="badge b-amber" style="margin:0;flex-shrink:0">Objeción 3</span>
+        <span class="obj-q">Me parece caro, en el mall lo veo más barato.</span>
+        <span class="obj-arrow">▼</span>
+      </div>
+      <div class="obj-body">
+        <div class="obj-label cliente">Cliente dice:</div>
+        <p>"Me parece caro, en el mall lo veo más barato."</p>
+        <div class="obj-label vendedor">Cómo responder:</div>
+        <p>"Sí, hay zapatos más baratos — y también hay que cambiarlos en dos meses. Estos tienen garantía real, te asesoro en la talla antes de comprar, y si no queda bien te los cambio sin costo. ¿Cuánto vale no tener que volver al mall a hacer el cambio?"</p>
+        <p style="margin-top:.5rem;font-style:italic;color:#bbb;font-size:12px">Regla: no bajar el precio. Defender el valor.</p>
+      </div>
+    </div>
+
+    <div class="cierre-box">
+      <div class="cierre-label">Momento exacto de cierre</div>
+      <h3>Después de resolver 2 objeciones, deja de vender y pregunta esto:</h3>
+      <div class="copybox" id="cierre">¿Le vas a comprar a Martina los de color rosado o los café? Los rosados están en stock hoy, los café llegan el jueves.<button class="copy-btn" onclick="copyText('cierre',this)">Copiar</button></div>
+      <p style="font-size:12px;color:#888;margin-top:.75rem;font-weight:400">Preguntas de elección, no de decisión. El cierre es elegir entre dos opciones, no decir sí o no.</p>
+    </div>
+  </div>
+
+  <!-- MÉTRICAS -->
+  <div id="metrics" class="panel">
+    <div class="sec-label">Lo que realmente importa medir</div>
+
+    <div class="card card-blue">
+      <div class="tag">Métrica #1 que realmente importa</div>
+      <div class="metric-big">% consultas → venta</div>
+      <p>De cada 10 personas que escriben por WhatsApp, ¿cuántas compran? Menos de 3 → problema en el cierre. Más de 5 → el cuello de botella es el volumen de consultas.</p>
+    </div>
+
+    <div class="exp-row">
+      <div class="card card-blue">
+        <span class="badge b-blue">Experimento 1</span>
+        <h3>Test de garantía visible</h3>
+        <p>Semana 1: sin mencionar cambio de talla en el ad. Semana 2: con mención explícita. Compara tasa de mensajes recibidos.</p>
+        <p style="margin-top:.5rem;color:var(--azul-dark);font-size:12px;font-weight:700">Hipótesis: +40% de contactos.</p>
+      </div>
+      <div class="card card-blue">
+        <span class="badge b-blue">Experimento 2</span>
+        <h3>CTA WhatsApp vs. ecommerce</h3>
+        <p>Ad A → sitio web. Ad B → WhatsApp directo. Compara conversión final de ventas reales.</p>
+        <p style="margin-top:.5rem;color:var(--azul-dark);font-size:12px;font-weight:700">Hipótesis: WhatsApp convierte 3x más.</p>
+      </div>
+    </div>
+
+    <div class="critical-card">
+      <span class="badge b-amber">Error crítico — esto haría fracasar todo</span>
+      <h3>Lanzar ads sin protocolo de WhatsApp listo</h3>
+      <p>Si aumentas el tráfico antes de tener el flujo de cierre funcionando, solo vas a conseguir más consultas sin respuesta. Una mamá sin respuesta en 2 horas compra en otro lado. <strong>Primero afina el cierre, después aceleras el tráfico.</strong></p>
+    </div>
+  </div>
+
+  <footer>pasito<span style="color:#F0A830">.</span> · Zapatos para niños · Abril 2026</footer>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleObj(el) { el.classList.toggle('open'); }
+function copyText(id, btn) {
+  const el = document.getElementById(id);
+  const text = el.innerText.replace(/Copiar|Copiado/g,'').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copiado';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
